@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+		<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+		<script type="text/javascript" src="app.js"></script>
+		<link rel="stylesheet" href="app.css" type="text/css" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ritu 💖</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce38a 0%, #f38181 50%, #ff758c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            color: #4a4a4a;
+        }
+
+        /* 🔒 Secret Lock Screen Overlay */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .lock-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 2px solid #fff;
+            animation: popIn 0.5s ease;
+        }
+
+        .lock-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8rem;
+            color: #ff4b5c;
+            margin-bottom: 10px;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ff758c;
+            border-radius: 25px;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            margin: 15px 0 10px 0;
+            font-weight: 600;
+            color: #ff4b5c;
+            transition: all 0.3s ease;
+        }
+
+        .lock-input:focus {
+            box-shadow: 0 0 10px rgba(255, 117, 140, 0.5);
+        }
+
+        .lock-input::placeholder {
+            color: #bbb;
+            font-weight: 400;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-height: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Floating Hearts Layer */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            animation: float 6s linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Card */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 35px 25px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* 🖼️ Cute GIF Styling */
+        .gif-container {
+            margin-bottom: 15px;
+        }
+
+        .pookie-gif {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ff758c;
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .pookie-gif:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            background: #ff758c;
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(255, 117, 140, 0.4);
+        }
+
+        .title {
+            font-family: 'Caveat', cursive;
+            font-size: 3.2rem;
+            color: #ff4b5c;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* Interactive Cake Section */
+        .cake-container {
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-container:hover {
+            transform: scale(1.05);
+        }
+
+        .cake {
+            font-size: 80px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .flame {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; transform: translateX(-50%) scale(1); }
+            100% { opacity: 0.7; transform: translateX(-50%) scale(1.2); }
+        }
+
+        .tap-text {
+            font-size: 0.9rem;
+            color: #ff758c;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 117, 140, 0.3);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(255, 117, 140, 0.4);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #ff758c;
+            border: 2px solid #ff758c;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        }
+
+        /* 💨 Smooth Vanishing Animation for "Nahi" Button */
+        .vanish-anim {
+            animation: moveAndVanish 0.9s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards !important;
+            pointer-events: none !important; /* Prevents further clicks while vanishing */
+        }
+
+        @keyframes moveAndVanish {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(60px, -40px) scale(1.1) rotate(20deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translate(-70px, 30px) scale(0.8) rotate(-40deg);
+                opacity: 0.6;
+            }
+            75% {
+                transform: translate(40px, -80px) scale(0.4) rotate(180deg);
+                opacity: 0.3;
+            }
+            100% {
+                transform: translate(-100px, 100px) scale(0) rotate(360deg);
+                opacity: 0;
+                display: none;
+            }
+        }
+
+        /* Love Meter Box */
+        .meter-box {
+            display: none;
+            margin-top: 20px;
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            animation: fadeIn 0.5s;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #e0e0e0;
+            height: 18px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff758c, #ff4b5c);
+            transition: width 2s ease-in-out;
+            border-radius: 10px;
+        }
+
+        /* Modal / Secret Letter Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #ff4b5c;
+        }
+
+        .letter-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #ff4b5c;
+            margin-bottom: 15px;
+        }
+
+        .letter-body {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            text-align: left;
+            margin-bottom: 20px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .runaway-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            min-height: 55px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔒 Secret Passcode Lock Screen -->
+    <div id="lock-screen">
+        <div class="lock-box">
+            <h1 class="lock-title">Who are you? 🔐</h1>
+            <p style="font-size: 0.9rem; color: #666;">Is page ko kholne ke liye apna pyaara naam likho! ✨</p>
+            
+            <input type="text" id="passcode-input" class="lock-input" placeholder="Type name here..." autocomplete="off" onkeypress="handleKeyPress(event)">
+            <div id="error-msg" class="error-msg"></div>
+            
+            <button class="btn" style="width: 100%;" onclick="unlockPage()">Unlock Surprise 💕</button>
+        </div>
+    </div>
+
+    <!-- Floating Background Hearts -->
+    <div id="hearts-container"></div>
+
+    <!-- Main Pookie Birthday Card -->
+    <div class="card">
+        <!-- 💖 GIF Added Here -->
+        <div class="gif-container">
+            <img src="1.gif" alt="Cute Pookie GIF" class="pookie-gif">
+        </div>
+
+        <div class="badge">👑 Special Day For My Queen Ritu 👑</div>
+        <h1 class="title">Happy Birthday, Ritu! 🎂</h1>
+        <p class="subtitle">Aap meri life ka sabse pyara aur khoobsurat hissa ho... ✨</p>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="cake-container" onclick="blowCandle()">
+            <div class="cake">
+                <div class="flame" id="flame">🔥</div>
+                🎂
+            </div>
+            <p class="tap-text" id="cake-text">✨ Tap on the cake to blow the candle & make a wish! ✨</p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-group">
+            <button class="btn" onclick="openLetter()">📜 Touch To Read Secret Love Note 💌</button>
+            <button class="btn btn-secondary" onclick="showLoveMeter()">❤️ Check Love Meter</button>
+        </div>
+
+        <!-- Love Meter Result -->
+        <div class="meter-box" id="meter-box">
+            <p style="font-weight: 600; color: #ff4b5c;">Mera Pyar Ritu Ke Liye:</p>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <p style="font-weight: 600; font-size: 0.9rem;" id="meter-text">Calculating... 💓</p>
+        </div>
+    </div>
+
+    <!-- Modal 1: Sweet Romantic Love Note -->
+    <div class="modal-overlay" id="letter-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLetter()">&times;</span>
+            <h2 class="letter-title">Meri Ritu Ke Naam... 💕</h2>
+            <div class="letter-body">
+                <p>Suno Ritu... 💖</p><br>
+                <p>Aapka yeh birthday mere liye duniya ka sabse special din hai. Pata nahi kab aur kaise, par aap meri zindagi ka sabse khoobsurat hissa ban gaye ho.</p><br>
+                <p>Aapki ek smile mera poora din bana deti hai. Main bol nahi pata hamesha, lekin sach yeh hai ki mera dil sirf aapke liye hi dhadakta hai. <strong>Main tumse bahut bahut zyada pyar karta hu! 💓</strong></p><br>
+                <p>Aap hamesha aise hi muskuraati raho, khush raho aur meri life mein hamesha raho. Happy Birthday My Love! 🎉🌸</p>
+            </div>
+            <button class="btn" onclick="openQuestionModal()">Aage Chalo! 🙈</button>
+        </div>
+    </div>
+
+    <!-- Modal 2: Cute Interactive Question -->
+    <div class="modal-overlay" id="question-modal">
+        <div class="modal-content">
+            <h2 style="color: #ff4b5c; font-family: 'Caveat', cursive; font-size: 2.2rem;">Ek Chhota Sa Sawaal... 👉👈</h2>
+            <p style="font-size: 1.1rem; margin: 15px 0; color: #444;">Kya aap bhi mujhse itna hi pyar karti ho?</p>
+            
+            <div class="runaway-wrapper">
+                <button class="btn" onclick="sheSaidYes()">Haan, Bahut Zyada! 💖</button>
+                <button class="btn btn-secondary" id="runaway-btn" onmouseover="moveButton()" onclick="vanishNoButton()">Nahi 😜</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Final Sweet Proposal Response -->
+    <div class="modal-overlay" id="final-modal">
+        <div class="modal-content">
+            <h2 style="color: #ff4b5c; font-family: 'Caveat', cursive; font-size: 2.5rem;">I Knew It! 🥰 Party Time! 🎉</h2>
+            <p style="font-size: 1.1rem; margin: 15px 0; color: #555;">
+                Mujhe pata tha Ritu! Main bhi tumse infinite times zyada pyar karta hu! 💕<br><br>
+                Let's make this birthday unforgettable together! 🌸✨
+            </p>
+            <button class="btn" onclick="closeAllModals()">Yayyy! ❤️ Love You Forever!</button>
+        </div>
+    </div>
+
+    <!-- Pure JavaScript -->
+    <script>
+        // 🔑 Secret Unlock Logic
+        function unlockPage() {
+            const input = document.getElementById('passcode-input').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('error-msg');
+            const lockScreen = document.getElementById('lock-screen');
+
+            // Check if input is exactly 'ritu'
+            if (input === 'ritu') {
+                lockScreen.style.opacity = '0';
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                }, 500);
+                playChimeSound();
+            } else {
+                errorMsg.innerText = "Oops! Sirf meri Pookie 'Ritu' hi isse khol sakti hai! 😜❤️";
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                unlockPage();
+            }
+        }
+
+        // 1. Create Floating Background Hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const hearts = ['💖', '💕', '🌸', '✨', '💓', '💗'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+
+                // Remove heart after animation ends to prevent memory leak
+                setTimeout(() => {
+                    if(container.contains(heart)) {
+                        heart.remove();
+                    }
+                }, 6000);
+            }, 400);
+        }
+        createHearts();
+
+        // 2. Blow Candle Logic
+        let candleBlown = false;
+        function blowCandle() {
+            if (!candleBlown) {
+                document.getElementById('flame').style.display = 'none';
+                document.getElementById('cake-text').innerHTML = "🎉 Wish Granted! Happy Birthday Ritu! 🎉";
+                playChimeSound();
+                candleBlown = true;
+            }
+        }
+
+        // 3. Love Meter Logic
+        function showLoveMeter() {
+            const meterBox = document.getElementById('meter-box');
+            const progress = document.getElementById('progress');
+            const meterText = document.getElementById('meter-text');
+            
+            meterBox.style.display = 'block';
+            
+            // Reset to 0 just in case
+            progress.style.width = '0%';
+            meterText.innerHTML = "Calculating... 💓";
+
+            setTimeout(() => {
+                progress.style.width = '100%';
+            }, 100);
+
+            setTimeout(() => {
+                meterText.innerHTML = "1000000% Infinite Love For Ritu! 💖∞";
+            }, 2000);
+        }
+
+        // 4. Modal Triggers
+        function openLetter() {
+            document.getElementById('letter-modal').style.display = 'flex';
+        }
+
+        function closeLetter() {
+            document.getElementById('letter-modal').style.display = 'none';
+        }
+
+        function openQuestionModal() {
+            closeLetter();
+            document.getElementById('question-modal').style.display = 'flex';
+        }
+
+        // 🏃‍♂️ Hover pe button ka thoda sa jagah badalna (Desktop ke liye)
+        function moveButton() {
+            const btn = document.getElementById('runaway-btn');
+            if (btn.classList.contains('vanish-anim')) return;
+            const x = Math.random() * 120 - 60;
+            const y = Math.random() * 60 - 30;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // 💨 Click karne par bhagkar gayab hone wala smooth animation
+        function vanishNoButton() {
+            const btn = document.getElementById('runaway-btn');
+            if (btn.classList.contains('vanish-anim')) return; // Prevent double click
+            
+            btn.classList.add('vanish-anim');
+            
+            // Remove from DOM after animation is complete
+            setTimeout(() => {
+                btn.style.display = 'none';
+            }, 900);
+        }
+
+        function sheSaidYes() {
+            document.getElementById('question-modal').style.display = 'none';
+            document.getElementById('final-modal').style.display = 'flex';
+            playChimeSound();
+        }
+
+        function closeAllModals() {
+            document.getElementById('final-modal').style.display = 'none';
+        }
+
+        // Sound effect generator using Web Audio API (Chime sound for sweet interactions)
+        function playChimeSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                
+                const ctx = new AudioContext();
+                const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+                
+                notes.forEach((freq, index) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.15);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime + index * 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + index * 0.15 + 0.5);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + index * 0.15);
+                    osc.stop(ctx.currentTime + index * 0.15 + 0.5);
+                });
+            } catch(e) {
+                console.log("Audio not supported in this browser.");
+            }
+        }
+    </script>
+</body>
+</html>
